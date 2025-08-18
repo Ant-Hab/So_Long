@@ -6,7 +6,7 @@
 #    By: achowdhu <achowdhu@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/13 13:46:54 by achowdhu          #+#    #+#              #
-#    Updated: 2025/08/09 15:42:15 by achowdhu         ###   ########.fr        #
+#    Updated: 2025/08/17 16:16:00 by achowdhu         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,7 +27,8 @@ LIBFT_DIR   := libft
 MLX_DIR     := minilibx
 
 # Source and Object Files
-SRCS        := so_long.c map_utils.c map_parsing.c map_validate.c game.c player_control.c render.c
+SRCS        := so_long.c map_utils.c map_parsing.c map_validate.c \
+			   game.c player_control.c render.c
 OBJS        := $(addprefix $(OBJ_DIR)/,$(SRCS:.c=.o))
 
 # Library

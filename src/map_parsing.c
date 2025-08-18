@@ -6,7 +6,7 @@
 /*   By: achowdhu <achowdhu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 14:25:20 by achowdhu          #+#    #+#             */
-/*   Updated: 2025/08/17 15:04:55 by achowdhu         ###   ########.fr       */
+/*   Updated: 2025/08/18 14:27:06 by achowdhu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,13 +98,13 @@ int	parse_map(t_map *map, int fd)
 		if (!line)
 			break ;
 		if (!validate_line(line, map, i))
-			return (free(line), clean_grid(map->grid, i), 0);
+			return (free(line), free_grid(map->grid, i), 0);
 		map->grid[i++] = line;
 	}
 	map->grid[i] = NULL;
 	if (!validate_path(map))
-		return (clean_grid(map->grid, i), -2);
+		return (free_grid(map->grid, i), -2);
 	if (!validate_walls(map))
-		return (clean_grid(map->grid, i), -1);
+		return (free_grid(map->grid, i), -1);
 	return (1);
 }
