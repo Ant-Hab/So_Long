@@ -6,7 +6,7 @@
 /*   By: achowdhu <achowdhu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 14:25:20 by achowdhu          #+#    #+#             */
-/*   Updated: 2025/08/18 14:27:06 by achowdhu         ###   ########.fr       */
+/*   Updated: 2025/08/18 17:29:13 by achowdhu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,19 +92,21 @@ int	parse_map(t_map *map, int fd)
 	map->player = 0;
 	map->exit = 0;
 	map->collectibles = 0;
-	while (1)
+	line = get_next_line(fd);
+	while (line)
 	{
-		line = get_next_line(fd);
-		if (!line)
-			break ;
 		if (!validate_line(line, map, i))
-			return (free(line), free_grid(map->grid, i), 0);
-		map->grid[i++] = line;
+		{
+			free(line);
+			return (0);
+		}
+		map->grid[i] = line;
+		i++;
+		line = get_next_line(fd);
 	}
-	map->grid[i] = NULL;
-	if (!validate_path(map))
-		return (free_grid(map->grid, i), -2);
 	if (!validate_walls(map))
-		return (free_grid(map->grid, i), -1);
+		return (-1);
+	if (!validate_path(map))
+		return (-2);
 	return (1);
 }

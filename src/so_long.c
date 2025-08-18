@@ -6,7 +6,7 @@
 /*   By: achowdhu <achowdhu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 14:22:44 by achowdhu          #+#    #+#             */
-/*   Updated: 2025/08/17 14:43:42 by achowdhu         ###   ########.fr       */
+/*   Updated: 2025/08/18 17:29:09 by achowdhu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,22 +24,30 @@ static int	valid_ext(const char *filename)
 	return (ft_strncmp(filename + len - 4, ".ber", 4) == 0);
 }
 
-static int	init_map(t_map *map, char *filename)
+int	init_map(t_map *map, char *filename)
 {
 	int	fd;
+	int	i;
 
 	ft_memset(map, 0, sizeof(t_map));
 	fd = open(filename, O_RDONLY);
 	if (fd == -1)
-		return (parse_error(map, "File open failed"));
+		return (parse_error(map, "Cannot open file"));
 	map->rows = count_lines(fd);
 	close(fd);
-	if (map->rows <= 0)
+	if (map->rows == -1)
 		return (parse_error(map, "Empty line on map"));
-	map->grid = malloc(sizeof(char *) * (map->rows + 1));
+	if (map->rows == 0)
+		return (parse_error(map, "Empty map file"));
+	map->grid = malloc(sizeof(char *) * map->rows);
 	if (!map->grid)
 		return (parse_error(map, "Malloc failed"));
-	map->grid[map->rows] = NULL;
+	i = 0;
+	while (i < map->rows)
+	{
+		map->grid[i] = NULL;
+		i++;
+	}
 	return (1);
 }
 

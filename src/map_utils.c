@@ -6,7 +6,7 @@
 /*   By: achowdhu <achowdhu@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/20 17:38:33 by achowdhu          #+#    #+#             */
-/*   Updated: 2025/08/17 14:44:43 by achowdhu         ###   ########.fr       */
+/*   Updated: 2025/08/18 17:29:17 by achowdhu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,13 @@ void	free_map(t_map *map)
 	if (map->grid)
 	{
 		i = 0;
-		while (map->grid[i])
+		while (i < map->rows)
 		{
-			free(map->grid[i]);
+			if (map->grid[i])
+			{
+				free(map->grid[i]);
+				map->grid[i] = NULL;
+			}
 			i++;
 		}
 		free(map->grid);
